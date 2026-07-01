@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+logs/*.log
+!logs/trading_bot.log
+*.zip
+interview_preparation_guide.md

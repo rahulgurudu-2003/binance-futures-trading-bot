@@ -1,0 +1,4 @@
+python-binance==1.0.29
+python-dotenv==1.0.1
+rich>=13.0.0
+questionary>=2.0.0

@@ -1,0 +1,432 @@
+2026-07-01 11:41:39,659 | ERROR | __main__ | Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\cli.py", line 64, in main
+    client = BinanceFuturesClient()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 23, in __init__
+    raise RuntimeError("Missing BINANCE_API_KEY or BINANCE_API_SECRET in .env")
+RuntimeError: Missing BINANCE_API_KEY or BINANCE_API_SECRET in .env
+2026-07-01 11:43:18,625 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 11:43:19,296 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2014): API-key format invalid.
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2014): API-key format invalid.
+2026-07-01 12:22:20,790 | ERROR | __main__ | Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 774, in urlopen
+    self._prepare_proxy(conn)
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1055, in _prepare_proxy
+    conn.connect()
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\cli.py", line 64, in main
+    client = BinanceFuturesClient()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 25, in __init__
+    self.client = Client(api_key, api_secret, testnet=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 51, in __init__
+    self.ping()
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 344, in ping
+    return self._get("ping", version=self.PRIVATE_API_VERSION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 180, in _get
+    return self._request_api("get", path, signed, version, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 117, in _request_api
+    return self._request(method, uri, signed, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 88, in _request
+    self.response = getattr(self.session, method)(uri, headers=headers, data=data, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+2026-07-01 12:22:56,645 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 12:22:58,693 | ERROR | trading_bot.bot.client | Unexpected order placement error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 774, in urlopen
+    self._prepare_proxy(conn)
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1055, in _prepare_proxy
+    conn.connect()
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 88, in _request
+    self.response = getattr(self.session, method)(uri, headers=headers, data=data, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+2026-07-01 12:22:58,693 | ERROR | __main__ | Unhandled error
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 774, in urlopen
+    self._prepare_proxy(conn)
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1055, in _prepare_proxy
+    conn.connect()
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\cli.py", line 65, in main
+    response = client.place_order(**order_params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 88, in _request
+    self.response = getattr(self.session, method)(uri, headers=headers, data=data, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")))
+2026-07-01 12:26:25,179 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 12:26:25,557 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2026-07-01 12:40:27,145 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 12:40:27,722 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2026-07-01 12:40:41,630 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 12:40:41,998 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2026-07-01 12:58:11,920 | ERROR | __main__ | Validation error: quantity must be a valid number
+2026-07-01 12:58:19,167 | ERROR | __main__ | Validation error: quantity must be a valid number
+2026-07-01 12:58:27,725 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 12:58:28,204 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2026-07-01 13:06:35,561 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 13:06:36,438 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2015): Invalid API-key, IP, or permissions for action
+2026-07-01 13:11:39,157 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-07-01 13:11:45,641 | INFO | trading_bot.bot.client | Order response: {'orderId': 18184837569, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ8470e507bcb220a8c55e8f', 'price': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782891706235}
+2026-07-01 13:12:21,821 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.001', 'price': '120000', 'timeInForce': 'GTC'}
+2026-07-01 13:12:22,609 | INFO | trading_bot.bot.client | Order response: {'orderId': 18184934897, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJb5ebe1b1f7f273464ee715', 'price': '120000.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782891744035}
+2026-07-01 14:17:21,891 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:17:23,194 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.0010', 'price': '30000.00', 'timeInForce': 'GTC'}
+2026-07-01 14:17:23,524 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-4164): Order's notional must be no smaller than 50 (unless you choose reduce only).
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4164): Order's notional must be no smaller than 50 (unless you choose reduce only).
+2026-07-01 14:17:32,456 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:17:33,545 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.0020', 'price': '30000.00', 'timeInForce': 'GTC'}
+2026-07-01 14:17:33,824 | INFO | trading_bot.bot.client | Order response: {'orderId': 18196055280, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ78d7797cf06c235ce7204d', 'price': '30000.00', 'origQty': '0.0020', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782895654430}
+2026-07-01 14:17:42,618 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:17:43,787 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.0020'}
+2026-07-01 14:17:44,068 | INFO | trading_bot.bot.client | Order response: {'orderId': 18196071892, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJbc3e381282abb1b13f56c3', 'price': '0.00', 'origQty': '0.0020', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1782895664672}
+2026-07-01 14:17:59,824 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:18:00,989 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': '0.0020', 'stopPrice': '80000.00'}
+2026-07-01 14:18:01,282 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-01 14:18:33,126 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:18:33,633 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.0020', 'price': '120000.00', 'stopPrice': '115000.00', 'timeInForce': 'GTC'}
+2026-07-01 14:18:33,820 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 32, in place_order
+    response = self.client.futures_create_order(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 7659, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-01 14:19:27,691 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:19:28,276 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': '0.0020', 'stopPrice': '80000.00'}
+2026-07-01 14:19:28,276 | INFO | trading_bot.bot.client | Routing conditional order to algoOrder endpoint: {'symbol': 'BTCUSDT', 'side': 'SELL', 'algoType': 'CONDITIONAL', 'type': 'STOP_MARKET', 'quantity': '0.0020', 'triggerPrice': '80000.00', 'workingType': 'CONTRACT_PRICE'}
+2026-07-01 14:19:28,481 | ERROR | trading_bot.bot.client | Binance API error: APIError(code=-2021): Order would immediately trigger.
+Traceback (most recent call last):
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\trading_bot\bot\client.py", line 52, in place_order
+    response = self.client._request_futures_api("post", "algoOrder", True, data=algo_params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 126, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 89, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rahul\OneDrive\Desktop\Main\Main Python\InternShip Assigment\.venv\Lib\site-packages\binance\client.py", line 98, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2021): Order would immediately trigger.
+2026-07-01 14:19:43,977 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:19:44,513 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': '0.0020', 'stopPrice': '50000.00'}
+2026-07-01 14:19:44,513 | INFO | trading_bot.bot.client | Routing conditional order to algoOrder endpoint: {'symbol': 'BTCUSDT', 'side': 'SELL', 'algoType': 'CONDITIONAL', 'type': 'STOP_MARKET', 'quantity': '0.0020', 'triggerPrice': '50000.00', 'workingType': 'CONTRACT_PRICE'}
+2026-07-01 14:19:44,731 | INFO | trading_bot.bot.client | Order response: {'algoId': 1000000121180262, 'clientAlgoId': 'bVVrJawo4i313Q4cA94YUj', 'algoType': 'CONDITIONAL', 'orderType': 'STOP_MARKET', 'symbol': 'BTCUSDT', 'side': 'SELL', 'positionSide': 'BOTH', 'timeInForce': 'GTC', 'quantity': '0.0020', 'algoStatus': 'NEW', 'triggerPrice': '50000.00', 'price': '0.00', 'icebergQuantity': None, 'selfTradePreventionMode': 'EXPIRE_MAKER', 'workingType': 'CONTRACT_PRICE', 'priceMatch': 'NONE', 'closePosition': False, 'priceProtect': False, 'reduceOnly': False, 'createTime': 1782895785321, 'updateTime': 1782895785321, 'triggerTime': 0, 'goodTillDate': 0}
+2026-07-01 14:19:51,781 | INFO | trading_bot.bot.client | Fetching exchange info for symbol BTCUSDT...
+2026-07-01 14:19:52,270 | INFO | trading_bot.bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.0020', 'price': '70100.00', 'stopPrice': '70000.00', 'timeInForce': 'GTC'}
+2026-07-01 14:19:52,271 | INFO | trading_bot.bot.client | Routing conditional order to algoOrder endpoint: {'symbol': 'BTCUSDT', 'side': 'BUY', 'algoType': 'CONDITIONAL', 'type': 'STOP', 'quantity': '0.0020', 'triggerPrice': '70000.00', 'price': '70100.00', 'workingType': 'CONTRACT_PRICE'}
+2026-07-01 14:19:52,404 | INFO | trading_bot.bot.client | Order response: {'algoId': 1000000121180334, 'clientAlgoId': 'PEiowkFTCnQYjDJUmB23nn', 'algoType': 'CONDITIONAL', 'orderType': 'STOP', 'symbol': 'BTCUSDT', 'side': 'BUY', 'positionSide': 'BOTH', 'timeInForce': 'GTC', 'quantity': '0.0020', 'algoStatus': 'NEW', 'triggerPrice': '70000.00', 'price': '70100.00', 'icebergQuantity': None, 'selfTradePreventionMode': 'EXPIRE_MAKER', 'workingType': 'CONTRACT_PRICE', 'priceMatch': 'NONE', 'closePosition': False, 'priceProtect': False, 'reduceOnly': False, 'createTime': 1782895793077, 'updateTime': 1782895793077, 'triggerTime': 0, 'goodTillDate': 0}
